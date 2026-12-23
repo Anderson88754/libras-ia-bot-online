@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libras-IA-Bot online</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f2a43;
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px 40px;
+  }
+  h1 { font-size: 2.2rem; margin: 8px 0; }
+  p { font-size: 1.25rem; line-height: 1.5; max-width: 640px; margin: 12px auto; }
+  .card {
+    background: #ffffff;
+    color: #0f2a43;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 640px;
+    margin: 20px auto;
+  }
+  video {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 16px;
+    background: #dcecf7;
+    display: none;
+    margin: 12px auto;
+  }
+  button {
+    font-size: 1.35rem;
+    font-weight: bold;
+    border: 0;
+    border-radius: 999px;
+    padding: 16px 26px;
+    margin: 8px;
+    cursor: pointer;
+    background: #ffb703;
+    color: #0f2a43;
+  }
+  button:active { transform: scale(0.98); }
+  .word { font-size: 2.4rem; font-weight: bold; margin: 12px 0; }
+  .small { font-size: 1rem; opacity: 0.9; }
+</style>
+</head>
+<body>
+  <div style="font-size:3rem">🤟</div>
+  <h1>Libras-IA-Bot online</h1>
+  <p>Bot em Libras que aprende sinais pela webcam.</p>
+  <p>Projeto do Anderson. Ele ensina. O bot aprende.</p>
+
+  <div class="card">
+    <p><strong>Teste da câmera</strong></p>
+    <video id="camera" autoplay playsinline muted></video>
+    <button id="openCamera" type="button">📷 Abrir câmera</button>
+    <p id="cameraMsg" class="small">A câmera só abre se você apertar o botão.</p>
+  </div>
+
+  <div class="card">
+    <p><strong>Treino de conversa</strong></p>
+    <p>O bot sugere uma palavra:</p>
+    <div class="word" id="word">FELIZ</div>
+    <button type="button" onclick="answer('sim')">✅ Sim</button>
+    <button type="button" onclick="answer('corrigir')">✏️ Corrigir</button>
+    <button type="button" onclick="answer('repetir')">🔁 Repetir</button>
+    <p id="answerMsg" class="small"></p>
+  </div>
+
+  <p class="small">Verdade: esta é a página inicial. O bot ainda está aprendendo e ainda não reconhece sinais sozinho.</p>
+
+<script>
+  var words = ["FELIZ", "AMOR", "BRINCAR", "OBRIGADO"];
+  var index = 0;
+
+  function answer(kind) {
+    var msg = document.getElementById("answerMsg");
+    if (kind === "sim") {
+      msg.textContent = "Ótimo! Palavra certa: " + words[index];
+      index = (index + 1) % words.length;
+      document.getElementById("word").textContent = words[index];
+    } else if (kind === "corrigir") {
+      msg.textContent = "Entendi. O professor Anderson corrige o bot.";
+    } else {
+      msg.textContent = "Repete o sinal, por favor: " + words[index];
+    }
+  }
+
+  document.getElementById("openCamera").addEventListener("click", function () {
+    var video = document.getElementById("camera");
+    var msg = document.getElementById("cameraMsg");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      msg.textContent = "Este navegador não abre a câmera aqui.";
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+      .then(function (stream) {
+        video.srcObject = stream;
+        video.style.display = "block";
+        msg.textContent = "Câmera aberta. O bot vê sua mão aqui.";
+      })
+      .catch(function () {
+        msg.textContent = "Câmera não abriu. Pode ser permissão negada.";
+      });
+  });
+</script>
+</body>
+</html>
